@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ZINDO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+}
+
+header {
+  background: #e60023;
+  padding: 18px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+nav {
+  background: #222;
+  padding: 15px;
+}
+
+nav span {
+  margin: 10px;
+  font-size: 15px;
+}
+
+h2 {
+  margin-top: 25px;
+}
+
+button {
+  background: #e60023;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 10px;
+}
+
+input {
+  margin: 15px;
+}
+
+video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card {
+  background: #222;
+  margin: 15px auto;
+  padding: 12px;
+  max-width: 520px;
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>ZINDO</header>
+
+<nav>
+<span>Home</span>
+<span>Videos</span>
+<span>Upload</span>
+<span>Profile</span>
+</nav>
+
+<h2>Welcome to ZINDO</h2>
+<p>Watch and share videos</p>
+
+<input type="file" id="files" accept="video/*" multiple>
+
+<br>
+
+<button onclick="uploadVideos()">Add Videos</button>
+
+<div id="feed"></div>
+
+<script>
+function uploadVideos() {
+
+  let files = document.getElementById("files").files;
+  let feed = document.getElementById("feed");
+
+  for (let file of files) {
+
+    let url = URL.createObjectURL(file);
+
+    let card = document.createElement("div");
+    card.className = "card";
+
+    let video = document.createElement("video");
+    video.src = url;
+    video.controls = true;
+
+    let name = document.createElement("p");
+    name.innerText = file.name;
+
+    card.appendChild(video);
+    card.appendChild(name);
+
+    feed.appendChild(card);
+  }
+}
+</script>
+
+</body>
+</html>
